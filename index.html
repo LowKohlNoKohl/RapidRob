@@ -21,14 +21,14 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="/" aria-label="RapidRob Startseite">
-        <!-- Logo A aus dem Brand Guide: Datei RapidRob_Logo_A.png ins Repo legen.
-             Solange sie fehlt, erscheint der Schriftzug als Ersatz. -->
+        <!-- Logo A aus dem Brand Guide (Bildmarke mit Schriftzug).
+             Fehlt die Datei, erscheint der Schriftzug als Ersatz. -->
         <img src="RapidRob_Logo_A.png" alt="RapidRob" class="logo"
              onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wordmark',textContent:'RapidRob'}))">
       </a>
       <nav aria-label="Hauptnavigation">
         <ul class="nav-list">
-          <li><span class="nav-item">Startseite</span></li>
+          <li><span class="nav-item is-active" aria-current="page">Startseite</span></li>
           <li><span class="nav-item">Einstiegs-Check</span></li>
           <li><span class="nav-item">Pakete vergleichen</span></li>
         </ul>
@@ -39,10 +39,14 @@
   <main>
     <!-- Hero: Überschrift und Unterzeile aus RR-66 -->
     <section class="hero">
-      <div class="container">
-        <h1>Wir analysieren einen Ablauf in 2 Werktagen und zeigen mit Zahlen, wo Zeit verloren geht und was hilft.</h1>
-        <p class="subline">Der RapidRob Prozess-Check für kleine und mittlere Unternehmen ohne eigenes Prozessmanagement.</p>
-        <span class="button">Angebote ansehen</span>
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <h1>Wir analysieren einen Ablauf in 2 Werktagen und zeigen mit Zahlen, wo Zeit verloren geht und was hilft.</h1>
+          <p class="subline">Der RapidRob Prozess-Check für kleine und mittlere Unternehmen ohne eigenes Prozessmanagement.</p>
+          <span class="button">Angebote ansehen</span>
+        </div>
+        <!-- Geschwindigkeitslinien aus dem Logo, rein dekorativ -->
+        <div class="speed" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
     </section>
 
@@ -68,7 +72,7 @@
     </section>
 
     <!-- Ablauf in 3 Schritten -->
-    <section class="section">
+    <section class="section section-grau">
       <div class="container">
         <h2>So läuft der Prozess-Check</h2>
         <ol class="cards steps">
@@ -89,10 +93,12 @@
     </section>
 
     <!-- Abgrenzung -->
-    <section class="section">
+    <section class="section section-letzte">
       <div class="container">
-        <h2>Was uns unterscheidet</h2>
-        <p class="highlight">Kein Abo, kein IT-Aufwand und keine fertige Ablaufbeschreibung nötig. Statt Chat-Antworten erhalten Sie einen geprüften Bericht mit Zahlen und einer Begründung für jeden Vorschlag.</p>
+        <div class="panel">
+          <h2>Was uns unterscheidet</h2>
+          <p>Kein Abo, kein IT-Aufwand und keine fertige Ablaufbeschreibung nötig. Statt Chat-Antworten erhalten Sie einen geprüften Bericht mit Zahlen und einer Begründung für jeden Vorschlag.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -100,7 +106,7 @@
   <!-- Footer (RR-83) -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="copyright">RapidRob &copy; <span id="year">2026</span></p>
+      <p class="copyright"><strong class="footer-brand">RapidRob</strong> &copy; <span id="year">2026</span></p>
       <ul class="footer-list">
         <li><span class="nav-item">Impressum</span></li>
         <li><span class="nav-item">Datenschutz</span></li>
