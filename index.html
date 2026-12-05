@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RapidRob – Prozess-Check für kleine und mittlere Unternehmen</title>
+  <meta name="description" content="Wir analysieren einen Ablauf in 2 Werktagen und zeigen mit Zahlen, wo Zeit verloren geht und was hilft.">
+
+  <!-- Schriften laut Brand Guide (RR-64): Fraunces Bold, Figtree Medium.
+       Hinweis: Google Fonts wird hier von Google-Servern geladen (DSGVO).
+       Für den echten Start die Schriften selbst hosten. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;700&family=Fraunces:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header (RR-82) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="RapidRob Startseite">
+        <!-- Logo A aus dem Brand Guide: Datei RapidRob_Logo_A.png ins Repo legen.
+             Solange sie fehlt, erscheint der Schriftzug als Ersatz. -->
+        <img src="RapidRob_Logo_A.png" alt="RapidRob" class="logo"
+             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'wordmark',textContent:'RapidRob'}))">
+      </a>
+      <nav aria-label="Hauptnavigation">
+        <ul class="nav-list">
+          <li><span class="nav-item">Startseite</span></li>
+          <li><span class="nav-item">Einstiegs-Check</span></li>
+          <li><span class="nav-item">Pakete vergleichen</span></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: Überschrift und Unterzeile aus RR-66 -->
+    <section class="hero">
+      <div class="container">
+        <h1>Wir analysieren einen Ablauf in 2 Werktagen und zeigen mit Zahlen, wo Zeit verloren geht und was hilft.</h1>
+        <p class="subline">Der RapidRob Prozess-Check für kleine und mittlere Unternehmen ohne eigenes Prozessmanagement.</p>
+        <span class="button">Angebote ansehen</span>
+      </div>
+    </section>
+
+    <!-- Probleme -->
+    <section class="section">
+      <div class="container">
+        <h2>Kommt Ihnen das bekannt vor?</h2>
+        <ul class="cards">
+          <li class="card">
+            <h3>Freigaben dauern zu lange.</h3>
+            <p>Inhalte sind fertig und warten tagelang auf ein Okay.</p>
+          </li>
+          <li class="card">
+            <h3>Zahlen fehlen.</h3>
+            <p>Wie lange Freigaben dauern und wie oft nachgebessert wird, weiß niemand genau.</p>
+          </li>
+          <li class="card">
+            <h3>Abläufe sind nicht dokumentiert.</h3>
+            <p>Wie etwas genau läuft, weiß nur eine Person. Fällt sie aus, stockt es.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Ablauf in 3 Schritten -->
+    <section class="section">
+      <div class="container">
+        <h2>So läuft der Prozess-Check</h2>
+        <ol class="cards steps">
+          <li class="card">
+            <h3>Sie erzählen:</h3>
+            <p>20–30 Minuten reichen.</p>
+          </li>
+          <li class="card">
+            <h3>Wir analysieren:</h3>
+            <p>mit KI-Unterstützung und von uns geprüft.</p>
+          </li>
+          <li class="card">
+            <h3>Sie entscheiden:</h3>
+            <p>mit dem Bericht nach 2 Werktagen.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Abgrenzung -->
+    <section class="section">
+      <div class="container">
+        <h2>Was uns unterscheidet</h2>
+        <p class="highlight">Kein Abo, kein IT-Aufwand und keine fertige Ablaufbeschreibung nötig. Statt Chat-Antworten erhalten Sie einen geprüften Bericht mit Zahlen und einer Begründung für jeden Vorschlag.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (RR-83) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="copyright">RapidRob &copy; <span id="year">2026</span></p>
+      <ul class="footer-list">
+        <li><span class="nav-item">Impressum</span></li>
+        <li><span class="nav-item">Datenschutz</span></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    // Jahr im Footer automatisch setzen
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

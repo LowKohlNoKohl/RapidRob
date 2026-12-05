@@ -1,0 +1,177 @@
+/* RapidRob – Brand Guide RR-64
+   Primär (Erde):   #D4A58B  -> Flächen, Button, Akzente
+   Sekundär (Flieder): #CBB8EC -> zweite Akzentfläche
+   Text:            #6A4B45  -> Überschriften, Fließtext
+   Überschriften:   Fraunces Bold
+   Fließtext:       Figtree Medium */
+
+:root {
+  --erde: #D4A58B;
+  --flieder: #CBB8EC;
+  --text: #6A4B45;
+  --weiss: #FFFFFF;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--weiss);
+  color: var(--text);
+  font-family: "Figtree", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .wordmark {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0;
+}
+
+ul, ol { list-style: none; margin: 0; padding: 0; }
+
+.container {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header (RR-82) */
+.site-header {
+  border-bottom: 3px solid var(--erde);
+  background: var(--weiss);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand { display: inline-flex; align-items: center; text-decoration: none; color: var(--text); }
+.logo { display: block; height: 52px; width: auto; max-width: 100%; }
+.wordmark { font-size: 1.5rem; }
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.nav-item { font-size: 1rem; }
+
+/* Hero */
+.hero {
+  padding: 3.5rem 0 3rem;
+  border-bottom: 1px solid var(--flieder);
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  max-width: 24ch;
+}
+
+.subline {
+  margin: 1.25rem 0 2rem;
+  font-size: 1.25rem;
+  max-width: 48ch;
+}
+
+/* Button: Text auf Erde nur in großer, fetter Schrift (Kontrast 3,53 : 1) */
+.button {
+  display: inline-block;
+  background: var(--erde);
+  color: var(--text);
+  font-family: "Figtree", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  padding: 0.85rem 1.75rem;
+  border-radius: 0.5rem;
+}
+
+/* Abschnitte */
+.section { padding: 3rem 0 0; }
+.section:last-of-type { padding-bottom: 3.5rem; }
+
+.section h2 {
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+  margin-bottom: 1.5rem;
+}
+
+.cards {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.card {
+  border: 2px solid var(--flieder);
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.25rem 1.4rem;
+  background: var(--weiss);
+}
+
+.card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+.card p { margin: 0; }
+
+/* Schritte nummerieren */
+.steps { counter-reset: schritt; }
+.steps .card { position: relative; padding-top: 2.6rem; }
+.steps .card::before {
+  counter-increment: schritt;
+  content: counter(schritt);
+  position: absolute;
+  top: 0.75rem;
+  left: 1.25rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--erde);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.6rem;
+  text-align: center;
+}
+
+.highlight {
+  margin: 0;
+  max-width: 60ch;
+  font-size: 1.15rem;
+  padding: 0.25rem 0 0.25rem 1.25rem;
+  border-left: 6px solid var(--erde);
+}
+
+/* Footer (RR-83) */
+.site-footer {
+  border-top: 3px solid var(--erde);
+  padding: 1.25rem 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.copyright { margin: 0; }
+.footer-list { display: flex; gap: 1.25rem; }
+
+@media (max-width: 480px) {
+  .hero { padding: 2.25rem 0 2rem; }
+  .section { padding-top: 2.25rem; }
+  .logo { height: 40px; }
+}
