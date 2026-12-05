@@ -56,7 +56,8 @@ body {
 h1, h2, h3, .wordmark, .footer-brand {
   font-family: "Fraunces", Georgia, serif;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   margin: 0;
 }
 
@@ -126,10 +127,11 @@ p { margin: 0; }
 
 .hero-inner { position: relative; }
 
-.hero-text { position: relative; z-index: 1; max-width: 46rem; }
+.hero-text { position: relative; z-index: 1; max-width: 42rem; }
 
 .hero h1 {
-  font-size: clamp(1.9rem, 4.6vw, 3rem);
+  font-size: clamp(1.9rem, 4.2vw, 2.75rem);
+  letter-spacing: -0.03em;
 }
 
 .subline {
