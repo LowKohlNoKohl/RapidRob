@@ -1,10 +1,10 @@
-/* RapidRob – Brand Guide RR-64, Optik angelehnt an den Prototyp RR-79
+/* RapidRob – Brand Guide RR-64
    Primär (Erde):      #D4A58B  -> Flächen, Button, Akzente
    Sekundär (Flieder): #CBB8EC  -> zweite Akzentfläche
-   Text:               #6A4B45  -> Überschriften, Fließtext
+   Text:               #6A4B45  -> Überschriften, Fließtext, dunkle Flächen
    Überschriften:      Fraunces Bold
    Fließtext:          Figtree Medium
-   Zusätzlich nur neutrale Hellgrautöne für Linien und Hintergründe (wie im Prototyp). */
+   Zusätzlich: ein sehr heller Fliederton (#F3EEFB, abgeleitet) und ein neutrales Grau für Linien. */
 
 /* Selbst gehostete Schriften (Ordner fonts, Kleinschreibung wichtig) */
 @font-face {
@@ -32,14 +32,14 @@
 :root {
   --erde: #D4A58B;
   --flieder: #CBB8EC;
+  --flieder-hell: #F3EEFB;
   --text: #6A4B45;
   --weiss: #FFFFFF;
-  --grund: #F7F8F9;
   --linie: #E3E5E8;
+  --radius: 14px;
 }
 
 * { box-sizing: border-box; }
-
 html { -webkit-text-size-adjust: 100%; }
 
 body {
@@ -49,15 +49,15 @@ body {
   font-family: "Figtree", system-ui, sans-serif;
   font-weight: 500;
   font-size: 1.0625rem;
-  line-height: 1.6;
+  line-height: 1.65;
   overflow-x: hidden;
 }
 
 h1, h2, h3, .wordmark, .footer-brand {
   font-family: "Fraunces", Georgia, serif;
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   margin: 0;
 }
 
@@ -71,9 +71,23 @@ p { margin: 0; }
   padding: 0 1.75rem;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---------- Header (RR-82) ---------- */
 .site-header {
-  background: var(--weiss);
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+  backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--linie);
   position: sticky;
   top: 0;
@@ -90,15 +104,11 @@ p { margin: 0; }
   padding-bottom: 0.5rem;
 }
 
-.brand { display: inline-flex; align-items: center; text-decoration: none; color: var(--text); }
+.brand { display: inline-flex; align-items: center; color: var(--text); }
 .logo { display: block; height: 56px; width: auto; max-width: 100%; }
 .wordmark { font-size: 1.5rem; }
 
-.nav-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 1.5rem;
-}
+.nav-list { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 
 .nav-item {
   display: inline-flex;
@@ -109,244 +119,535 @@ p { margin: 0; }
   cursor: default;
 }
 
-.nav-item.is-active {
-  font-weight: 700;
-  border-bottom-color: var(--erde);
+.nav-item.is-active { font-weight: 700; border-bottom-color: var(--erde); }
+
+/* ---------- Geschwindigkeitslinien (Motiv aus dem Logo) ---------- */
+@keyframes sausen {
+  from { transform: translateX(-48px) scaleX(0.55); opacity: 0; }
+}
+
+.bar,
+.speed span {
+  display: block;
+  border-radius: 999px;
+  background: var(--erde);
+  transform-origin: right center;
+  animation: sausen 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.bar:nth-of-type(2),
+.speed span:nth-child(2) { animation-delay: 0.15s; }
+.bar:nth-of-type(3),
+.speed span:nth-child(3) { animation-delay: 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bar, .speed span { animation: none; }
 }
 
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 5rem 0 4.5rem;
-  background:
-    linear-gradient(135deg, rgba(203, 184, 236, 0.38) 0%, rgba(212, 165, 139, 0.28) 100%),
-    var(--weiss);
+  padding: 4.5rem 0 5rem;
   border-bottom: 1px solid var(--linie);
 }
 
-.hero-inner { position: relative; }
-
-.hero-text { position: relative; z-index: 1; max-width: 42rem; }
-
-.hero h1 {
-  font-size: clamp(1.9rem, 4.2vw, 2.75rem);
-  letter-spacing: -0.03em;
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem 3rem;
 }
 
-.subline {
-  margin: 1.5rem 0 2.25rem;
-  font-size: 1.25rem;
-  max-width: 40rem;
-}
+.hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); line-height: 1.06; letter-spacing: -0.03em; }
+
+.subline { margin: 1.5rem 0 2.5rem; font-size: 1.25rem; max-width: 36rem; }
 
 /* Button: Text auf Erde nur in großer, fetter Schrift (Kontrast 3,53 : 1) */
 .button {
   display: inline-flex;
   align-items: center;
-  min-height: 52px;
+  min-height: 56px;
   background: var(--erde);
   color: var(--text);
   font-family: "Figtree", system-ui, sans-serif;
   font-weight: 700;
   font-size: 1.25rem;
-  padding: 0 2rem;
-  border-radius: 4px;
-  box-shadow: 0 6px 16px rgba(106, 75, 69, 0.18);
+  padding: 0 2.25rem;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(106, 75, 69, 0.22);
 }
 
-/* Geschwindigkeitslinien aus dem Logo */
-.speed {
+.hero-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 380px;
+}
+
+.hero-art::before {
+  content: "";
   position: absolute;
-  right: 1.75rem;
+  width: min(470px, 100%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--flieder-hell);
+}
+
+.mark { position: relative; width: clamp(190px, 21vw, 280px); margin-left: 14%; }
+.mark-img { position: relative; z-index: 1; display: block; width: 100%; height: auto; }
+
+.mark .bar { position: absolute; right: calc(100% + 19%); height: 6.7%; z-index: 1; }
+.mark .b1 { top: 41.8%; width: 70%; opacity: 0.95; }
+.mark .b2 { top: 59.8%; width: 50%; opacity: 0.6; }
+.mark .b3 { top: 77.7%; width: 90%; opacity: 0.35; }
+
+/* ---------- Abschnitte ---------- */
+.section { padding: 5rem 0 0; }
+.section h2 { font-size: clamp(1.7rem, 3.4vw, 2.4rem); margin-bottom: 2rem; }
+
+/* Probleme: Zeilen statt Kartenraster, jede Zeile mit eigener Linie aus dem Logo-Motiv */
+.problems { border-bottom: 1px solid var(--linie); }
+
+.problems li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 0.5rem 3rem;
+  align-items: baseline;
+  padding: 2rem 0;
+  border-top: 1px solid var(--linie);
+}
+
+.problems li::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--erde);
+}
+.problems li:nth-child(1)::before { width: 140px; }
+.problems li:nth-child(2)::before { width: 96px; opacity: 0.6; }
+.problems li:nth-child(3)::before { width: 180px; opacity: 0.35; }
+
+.problems h3 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); }
+.problems p { font-size: 1.125rem; max-width: 34rem; }
+
+/* Ablauf: wirklich eine Abfolge, daher nummeriert und verbunden */
+.steps {
+  counter-reset: schritt;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 2.5rem;
+}
+
+.steps li { position: relative; padding-top: 5.25rem; }
+
+.steps li::before {
+  counter-increment: schritt;
+  content: counter(schritt);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: var(--flieder);
+  color: var(--text);
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 3.5rem;
+  text-align: center;
+}
+
+.steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: calc(1.75rem - 2px);
+  left: 4.25rem;
+  right: -1.5rem;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--erde);
+  opacity: 0.7;
+}
+
+.steps h3 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+.steps p { font-size: 1.125rem; }
+
+/* Abgrenzung: dunkelbraunes Band über die ganze Breite */
+.band {
+  position: relative;
+  overflow: hidden;
+  margin-top: 5.5rem;
+  padding: 5rem 0 5.5rem;
+  background: var(--text);
+  color: var(--weiss);
+}
+
+.band-inner { position: relative; z-index: 1; }
+.band h2 { color: var(--weiss); font-size: clamp(1.5rem, 2.8vw, 1.9rem); margin-bottom: 1.5rem; }
+.band .lead {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4.2vw, 3rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  max-width: 24ch;
+  margin-bottom: 1.5rem;
+}
+.band .rest { font-size: 1.25rem; max-width: 36rem; }
+
+.band .speed {
+  position: absolute;
+  right: 0;
+  bottom: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1rem;
+}
+.band .speed span { height: 22px; background: var(--flieder); border-radius: 999px 0 0 999px; }
+.band .speed span:nth-child(1) { width: 200px; opacity: 0.9; }
+.band .speed span:nth-child(2) { width: 130px; opacity: 0.55; }
+.band .speed span:nth-child(3) { width: 260px; opacity: 0.3; }
+
+/* ---------- Seite Pakete vergleichen (RR-81) ---------- */
+.page-head { position: relative; overflow: hidden; padding: 4rem 0 3.5rem; border-bottom: 1px solid var(--linie); }
+.page-head h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); letter-spacing: -0.03em; }
+.page-head .subline { margin-bottom: 0; max-width: 34rem; }
+.page-head .container { position: relative; z-index: 1; }
+
+.page-head .speed {
+  position: absolute;
+  right: 0;
   top: 50%;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 1.1rem;
+  gap: 1rem;
 }
+.page-head .speed span { height: 24px; border-radius: 999px 0 0 999px; }
+.page-head .speed span:nth-child(1) { width: 240px; opacity: 0.95; }
+.page-head .speed span:nth-child(2) { width: 150px; background: var(--flieder); }
+.page-head .speed span:nth-child(3) { width: 300px; opacity: 0.4; }
 
-.speed span {
-  display: block;
-  height: 26px;
-  border-radius: 13px;
-  background: var(--erde);
-}
-.speed span:nth-child(1) { width: 220px; opacity: 0.9; }
-.speed span:nth-child(2) { width: 150px; opacity: 0.6; }
-.speed span:nth-child(3) { width: 260px; opacity: 0.35; }
-
-/* ---------- Abschnitte ---------- */
-.section { padding: 4rem 0; }
-.section-grau {
-  background: var(--grund);
-  border-top: 1px solid var(--linie);
-  border-bottom: 1px solid var(--linie);
-}
-.section-letzte { padding-bottom: 5rem; }
-
-.section h2 {
-  font-size: clamp(1.5rem, 3.4vw, 2rem);
-  margin-bottom: 1.75rem;
-}
-
-.cards {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-}
-
-.card {
-  background: var(--weiss);
-  border: 1px solid var(--linie);
-  border-top: 4px solid var(--erde);
-  border-radius: 4px;
-  padding: 1.5rem 1.5rem 1.7rem;
-  box-shadow: 0 2px 8px rgba(106, 75, 69, 0.06);
-}
-
-.card h3 { font-size: 1.25rem; margin-bottom: 0.6rem; }
-
-/* Schritte: nummerierte Quadrate wie in der Navigation des Prototyps */
-.steps { counter-reset: schritt; }
-.steps .card { border-top-color: var(--flieder); position: relative; padding-top: 4.4rem; }
-.steps .card::before {
-  counter-increment: schritt;
-  content: counter(schritt);
-  position: absolute;
-  top: 1.25rem;
-  left: 1.5rem;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 4px;
-  background: var(--erde);
-  color: var(--text);
-  font-weight: 700;
-  font-size: 1.1rem;
-  line-height: 2.25rem;
-  text-align: center;
-}
-
-/* Abgrenzung: dunkelbraune Fläche wie die Seitenleiste im Prototyp
-   (weiße Schrift auf #6A4B45, Kontrast 7,76 : 1) */
-.panel {
-  background: var(--text);
-  color: var(--weiss);
-  border-radius: 4px;
-  border-left: 8px solid var(--flieder);
-  padding: 2.5rem 2.25rem;
-}
-
-.panel h2 { color: var(--weiss); margin-bottom: 1rem; }
-.panel p { font-size: 1.2rem; max-width: 52rem; }
-
-/* ---------- Footer (RR-83) ---------- */
-.site-footer {
-  background: var(--weiss);
-  border-top: 1px solid var(--linie);
-  padding: 1rem 0;
-}
-
-.footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0 1.5rem;
-}
-
-.copyright { font-size: 0.9375rem; }
-.footer-brand { font-size: 1.15rem; }
-.footer-list { display: flex; gap: 1.5rem; }
-.footer-list .nav-item { border-bottom: 0; }
-
-/* ---------- Kleinere Bildschirme ---------- */
-@media (max-width: 900px) {
-  .speed { display: none; }
-  .hero { padding: 3.5rem 0 3rem; }
-}
-
-@media (max-width: 480px) {
-  .container { padding: 0 1.1rem; }
-  .logo { height: 44px; }
-  .nav-list { gap: 0 1rem; }
-  .section { padding: 2.75rem 0; }
-  .section-letzte { padding-bottom: 3.5rem; }
-  .panel { padding: 1.75rem 1.4rem; }
-}
-
-
-/* ---------- Seite Pakete vergleichen (RR-81) ---------- */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.page-head {
-  padding: 3.5rem 0 3rem;
-  background:
-    linear-gradient(135deg, rgba(203, 184, 236, 0.38) 0%, rgba(212, 165, 139, 0.28) 100%),
-    var(--weiss);
-  border-bottom: 1px solid var(--linie);
-}
-.page-head h1 { font-size: clamp(1.9rem, 4.2vw, 2.75rem); letter-spacing: -0.03em; }
-.page-head .subline { margin-bottom: 0; }
+.compare-section { padding: 4rem 0 0; }
 
 .compare {
   width: 100%;
+  max-width: 980px;
   table-layout: fixed;
   border-collapse: separate;
   border-spacing: 0;
-  background: var(--weiss);
-  border: 1px solid var(--linie);
-  border-radius: 4px;
-  overflow: hidden;
   overflow-wrap: anywhere;
   hyphens: auto;
 }
 
 .compare th,
 .compare td {
-  padding: 0.9rem 1rem;
+  padding: 1.1rem 1.25rem;
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
   border-bottom: 1px solid var(--linie);
 }
-
-.compare tbody tr:last-child th,
-.compare tbody tr:last-child td { border-bottom: 0; }
 
 .compare thead th {
   font-family: "Fraunces", Georgia, serif;
   font-weight: 700;
-  font-size: 1.25rem;
-  line-height: 1.2;
+  font-size: 1.5rem;
   letter-spacing: -0.02em;
+  line-height: 1.1;
   vertical-align: bottom;
-  padding-top: 1.1rem;
-  padding-bottom: 1.1rem;
+  padding-top: 1.6rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 0;
+}
+.compare thead th:first-child { width: 34%; }
+
+.compare .col-einstieg { background: var(--erde); border-radius: var(--radius) var(--radius) 0 0; }
+.compare .col-paket { background: var(--flieder); border-radius: var(--radius) var(--radius) 0 0; }
+
+.compare tbody th { font-weight: 700; }
+.compare tbody td.c-paket { background: var(--flieder-hell); }
+.compare tbody tr:last-child th,
+.compare tbody tr:last-child td { border-bottom: 0; }
+.compare tbody tr:last-child td.c-einstieg { border-radius: 0 0 0 var(--radius); }
+.compare tbody tr:last-child td.c-paket { border-radius: 0 0 var(--radius) var(--radius); }
+
+/* Preiszeile: das Wichtigste zuerst ins Auge */
+.compare .row-preis th { font-size: 1.0625rem; }
+.compare .row-preis td {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 2.4rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  padding-top: 1.4rem;
+  padding-bottom: 1.4rem;
 }
 
-.compare .col-einstieg { background: var(--erde); }
-.compare .col-paket { background: var(--flieder); }
+/* Häkchen und Striche */
+.ja {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 0.4rem;
+}
+.c-einstieg .ja { background: var(--erde); }
+.c-paket .ja { background: var(--flieder); }
+.ja svg { width: 1rem; height: 1rem; }
+.nein { display: inline-block; font-weight: 700; padding-left: 0.5rem; }
 
-.compare thead th:first-child { width: 36%; background: var(--weiss); }
-.compare tbody th { font-weight: 700; }
-.compare tbody tr:nth-child(even) th,
-.compare tbody tr:nth-child(even) td { background: var(--grund); }
+/* ---------- Footer (RR-83) ---------- */
+.site-footer { background: var(--weiss); border-top: 1px solid var(--linie); padding: 1rem 0; }
+.footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; }
+.copyright { font-size: 0.9375rem; }
+.footer-brand { font-size: 1.15rem; }
+.footer-list { display: flex; gap: 1.5rem; }
+.footer-list .nav-item { border-bottom: 0; }
+
+/* ---------- Tablet und Handy ---------- */
+@media (max-width: 900px) {
+  .hero { padding: 3rem 0 3.5rem; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .hero-art { min-height: 300px; order: 2; }
+  .mark { width: 180px; margin-left: 18%; }
+  .problems li { grid-template-columns: minmax(0, 1fr); padding: 1.6rem 0; }
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 2.5rem 0; }
+  .steps li { padding-top: 0; padding-left: 5rem; min-height: 3.5rem; }
+  .steps li:not(:last-child)::after {
+    top: 3.5rem; left: calc(1.75rem - 2px); right: auto; width: 4px; height: calc(100% - 1rem);
+  }
+  .band .speed { display: none; }
+  .page-head .speed { display: none; }
+}
 
 @media (max-width: 480px) {
-  .page-head { padding: 2.25rem 0 2rem; }
+  .container { padding: 0 1.1rem; }
+  .logo { height: 44px; }
+  .nav-list { gap: 0 1rem; }
+  .section { padding-top: 3.5rem; }
+  .band { margin-top: 4rem; padding: 3.5rem 0 4rem; }
+  .page-head { padding: 2.5rem 0 2.25rem; }
+  .compare-section { padding-top: 2.5rem; }
   .compare th,
-  .compare td { padding: 0.7rem 0.55rem; font-size: 0.9375rem; }
-  .compare thead th { font-size: 1rem; }
-  .compare thead th:first-child { width: 34%; }
+  .compare td { padding: 0.8rem 0.5rem; font-size: 0.9375rem; }
+  .compare thead th { font-size: 1.05rem; padding-top: 1.1rem; padding-bottom: 1rem; }
+  .compare thead th:first-child { width: 33%; }
+  .compare .row-preis td { font-size: 1.55rem; }
+  .ja { width: 1.6rem; height: 1.6rem; margin-right: 0.25rem; }
+  .ja svg { width: 0.85rem; height: 0.85rem; }
 }
+
+/* =====================================================================
+   Design v2 – moderner: schwebende Navigation, Farbverlauf-Hero, große Karten
+   (nur Marken-Farben, dazu zwei abgeleitete helle Töne: --erde-hell, --flieder-hell)
+   ===================================================================== */
+:root {
+  --erde-hell: #F6EAE2;
+  --radius-xl: 32px;
+}
+
+body { background: #FFFDFB; }
+
+/* Schwebende Navigation */
+.site-header { background: transparent; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; top: 0; pointer-events: none; }
+.site-header .header-inner {
+  pointer-events: auto;
+  width: calc(100% - 2rem);
+  max-width: 1180px;
+  margin: 0.75rem auto 0;
+  padding: 0.3rem 0.6rem 0.3rem 1.1rem;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  backdrop-filter: saturate(1.6) blur(14px);
+  border: 1px solid rgba(106, 75, 69, 0.12);
+  border-radius: 999px;
+  box-shadow: 0 8px 30px rgba(106, 75, 69, 0.12);
+}
+.nav-list { gap: 0.25rem; }
+.nav-item { padding: 0 1rem; min-height: 44px; border-bottom: 0; border-radius: 999px; }
+.nav-item.is-active { background: var(--text); color: var(--weiss); }
+.footer-list .nav-item { padding: 0 0.75rem; }
+
+/* Hero mit Farbverlauf */
+.hero {
+  margin-top: -80px;
+  padding: 9.5rem 0 6rem;
+  border-bottom: 0;
+  background:
+    radial-gradient(60% 70% at 88% 18%, rgba(203, 184, 236, 0.75), transparent 70%),
+    radial-gradient(55% 60% at 5% 95%, rgba(212, 165, 139, 0.45), transparent 70%),
+    #FFFDFB;
+}
+.hero h1 { font-size: clamp(2.2rem, 4.9vw, 4rem); line-height: 1.04; letter-spacing: -0.035em; }
+.subline { font-size: 1.3rem; }
+.button { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+.button:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(106, 75, 69, 0.28); }
+
+.hero-art::before {
+  width: min(500px, 100%);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 30px 80px rgba(106, 75, 69, 0.15);
+}
+@keyframes schweben { 50% { transform: translateY(-14px); } }
+.mark-img { animation: schweben 6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .mark-img { animation: none; } }
+
+/* Probleme als Bento-Karten */
+.section { padding-top: 6rem; }
+.section h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+.problems { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; border: 0; }
+.problems li {
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 0.9rem;
+  min-height: 300px; padding: 2rem; border: 0; border-radius: var(--radius-xl);
+  transition: transform 0.25s ease;
+}
+.problems li:hover { transform: translateY(-6px); }
+.problems li::before { top: 2rem; left: 2rem; height: 8px; }
+.problems li:nth-child(1) { background: var(--erde-hell); }
+.problems li:nth-child(2) { background: var(--flieder-hell); }
+.problems li:nth-child(3) { background: var(--text); color: var(--weiss); }
+.problems li:nth-child(3)::before { background: var(--flieder); opacity: 1; }
+.problems li:nth-child(1)::before, .problems li:nth-child(2)::before { opacity: 1; width: 64px; }
+.problems li:nth-child(3)::before { width: 64px; }
+.problems h3 { font-size: clamp(1.6rem, 2.4vw, 2.1rem); }
+.problems p { font-size: 1.0625rem; }
+
+/* Ablauf als große Karten mit Riesenziffer */
+.steps { gap: 1.25rem; }
+.steps li {
+  padding: 9rem 2rem 2rem; min-height: 320px; border-radius: var(--radius-xl);
+  background: var(--weiss); border: 1px solid var(--linie); overflow: hidden;
+}
+.steps li::before {
+  top: 0.5rem; left: 1.6rem; width: auto; height: auto; border-radius: 0; background: none;
+  font-size: 7.5rem; line-height: 1; color: var(--flieder);
+}
+.steps li:nth-child(2)::before { color: var(--erde); }
+.steps li:nth-child(3)::before { color: var(--text); }
+.steps li:not(:last-child)::after { display: none; }
+.steps h3 { font-size: 1.9rem; }
+
+/* Abgrenzung als großer abgerundeter Block */
+.band {
+  width: calc(100% - 2rem); max-width: 1240px; margin: 6rem auto 2rem;
+  border-radius: 40px; padding: 5.5rem 0;
+  background:
+    radial-gradient(50% 80% at 100% 0%, rgba(203, 184, 236, 0.35), transparent 70%),
+    var(--text);
+}
+.band .container { padding: 0 3rem; }
+.band .lead { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+
+/* Vergleich */
+.page-head { border-bottom: 0; padding: 9rem 0 3.5rem; margin-top: -80px;
+  background:
+    radial-gradient(50% 90% at 92% 30%, rgba(203, 184, 236, 0.6), transparent 70%),
+    radial-gradient(40% 80% at 0% 100%, rgba(212, 165, 139, 0.35), transparent 70%),
+    #FFFDFB; }
+.page-head h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); }
+
+.compare-section { padding-top: 2rem; }
+.compare { max-width: 1040px; }
+.compare th, .compare td { padding: 1.25rem 1.5rem; }
+.compare .col-einstieg { background: var(--erde); border-radius: 28px 28px 0 0; }
+.compare .col-paket { background: var(--text); color: var(--weiss); border-radius: 28px 28px 0 0; }
+.compare tbody td.c-einstieg { background: var(--erde-hell); border-bottom-color: rgba(106, 75, 69, 0.1); }
+.compare tbody td.c-paket { background: var(--text); color: var(--weiss); border-bottom-color: rgba(255, 255, 255, 0.14); }
+.compare tbody tr:last-child td.c-einstieg { border-radius: 0 0 28px 28px; }
+.compare tbody tr:last-child td.c-paket { border-radius: 0 0 28px 28px; }
+.compare tbody th { border-bottom-color: var(--linie); }
+.compare .row-preis td { font-size: 2.8rem; }
+.c-einstieg .ja { background: var(--erde); }
+.c-paket .ja { background: var(--flieder); }
+
+/* Handy */
+@media (max-width: 900px) {
+  .hero { padding: 8rem 0 3.5rem; }
+  .problems { grid-template-columns: minmax(0, 1fr); }
+  .problems li { min-height: 0; padding: 4.5rem 1.5rem 1.5rem; }
+  .problems li::before { top: 1.5rem; left: 1.5rem; }
+  .steps li { min-height: 0; padding: 6.5rem 1.5rem 1.5rem; }
+  .steps li::before { font-size: 5.5rem; left: 1.2rem; }
+  .steps li:not(:last-child)::after { display: none; }
+  .band .container { padding: 0 1.5rem; }
+}
+@media (max-width: 480px) {
+  .site-header .header-inner { border-radius: 26px; padding: 0.3rem 0.5rem 0.3rem 0.9rem; }
+  .nav-item { padding: 0 0.7rem; }
+  .band { padding: 3.5rem 0; border-radius: 28px; margin-top: 4rem; }
+  .page-head { padding: 8rem 0 2rem; }
+  .compare th, .compare td { padding: 0.8rem 0.55rem; }
+  .compare .col-einstieg, .compare .col-paket { border-radius: 18px 18px 0 0; }
+  .compare tbody tr:last-child td.c-einstieg, .compare tbody tr:last-child td.c-paket { border-radius: 0 0 18px 18px; }
+  .compare .row-preis td { font-size: 1.6rem; }
+}
+
+/* Feinschliff v2 */
+.hero { background:
+    radial-gradient(60% 70% at 88% 18%, rgba(203, 184, 236, 0.75), transparent 70%),
+    radial-gradient(45% 50% at 0% 55%, rgba(212, 165, 139, 0.38), transparent 70%),
+    #FFFDFB; }
+.page-head { background:
+    radial-gradient(50% 90% at 92% 30%, rgba(203, 184, 236, 0.6), transparent 70%),
+    radial-gradient(40% 70% at 0% 50%, rgba(212, 165, 139, 0.3), transparent 70%),
+    #FFFDFB; }
+.mark .b1 { width: 52%; }
+.mark .b2 { width: 38%; }
+.mark .b3 { width: 66%; }
+
+/* v3: ruhigere Tabelle, Logo-Leiste deckender */
+.site-header .header-inner { background: rgba(255, 255, 255, 0.94); }
+
+.compare-card {
+  max-width: 1040px;
+  background: var(--weiss);
+  border: 1px solid var(--linie);
+  border-radius: 28px;
+  box-shadow: 0 20px 60px rgba(106, 75, 69, 0.08);
+  overflow: hidden;
+}
+.compare { max-width: none; border-spacing: 0; }
+.compare th, .compare td { padding: 1.15rem 1.5rem; border-bottom: 1px solid var(--linie); }
+.compare thead th { padding: 1.5rem; border-bottom: 0; font-size: 1.6rem; }
+.compare thead th:first-child { width: 36%; background: var(--weiss); }
+.compare .col-einstieg { background: var(--erde); color: var(--text); border-radius: 0; }
+.compare .col-paket { background: var(--flieder); color: var(--text); border-radius: 0; }
+.compare tbody th { background: var(--weiss); font-weight: 700; }
+.compare tbody td.c-einstieg { background: var(--erde-hell); color: var(--text); border-bottom-color: rgba(106, 75, 69, 0.08); }
+.compare tbody td.c-paket { background: var(--flieder-hell); color: var(--text); border-bottom-color: rgba(106, 75, 69, 0.08); }
+.compare tbody tr:last-child th,
+.compare tbody tr:last-child td { border-bottom: 0; border-radius: 0; }
+.compare tbody tr:last-child td.c-einstieg,
+.compare tbody tr:last-child td.c-paket { border-radius: 0; }
+.compare .row-preis td { font-size: 2.2rem; }
+.c-einstieg .ja { background: var(--erde); }
+.c-paket .ja { background: var(--flieder); }
+
+@media (max-width: 480px) {
+  .compare-card { border-radius: 20px; }
+  .compare th, .compare td { padding: 0.75rem 0.5rem; }
+  .compare thead th { padding: 1rem 0.5rem; font-size: 1.05rem; }
+  .compare .col-einstieg, .compare .col-paket,
+  .compare tbody tr:last-child td.c-einstieg, .compare tbody tr:last-child td.c-paket { border-radius: 0; }
+  .compare .row-preis td { font-size: 1.5rem; }
+}
+.compare-card { max-width: none; }
+.compare thead th.col-merkmal { font-family: "Figtree", system-ui, sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: 0; }
+.compare thead th.col-merkmal {
+  font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.6rem; letter-spacing: -0.02em;
+  background: var(--text); color: var(--weiss);
+}
+@media (max-width: 480px) { .compare thead th.col-merkmal { font-size: 1.05rem; } }
