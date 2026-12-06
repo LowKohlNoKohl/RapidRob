@@ -651,3 +651,72 @@ body { background: #FFFDFB; }
   background: var(--text); color: var(--weiss);
 }
 @media (max-width: 480px) { .compare thead th.col-merkmal { font-size: 1.05rem; } }
+
+/* v4: kompakter – alles eine Stufe kleiner */
+body { font-size: 1rem; line-height: 1.6; }
+.container { max-width: 1120px; }
+.logo { height: 46px; }
+.site-header .header-inner { max-width: 1120px; padding: 0.2rem 0.5rem 0.2rem 1rem; }
+.nav-item { min-height: 40px; font-size: 0.875rem; padding: 0 0.9rem; }
+
+.hero { padding: 7rem 0 4rem; }
+.hero h1 { font-size: clamp(1.8rem, 3.3vw, 2.6rem); line-height: 1.1; letter-spacing: -0.03em; }
+.subline { font-size: 1.0625rem; margin: 1.1rem 0 1.75rem; }
+.button { min-height: 48px; font-size: 1.0625rem; padding: 0 1.75rem; }
+.hero-art { min-height: 300px; }
+.hero-art::before { width: min(380px, 100%); }
+.mark { width: clamp(150px, 16vw, 210px); }
+
+.section { padding-top: 4rem; }
+.section h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 1.5rem; }
+.problems li { min-height: 210px; padding: 1.5rem; }
+.problems li::before { top: 1.5rem; left: 1.5rem; }
+.problems h3 { font-size: clamp(1.25rem, 1.8vw, 1.5rem); }
+.problems p { font-size: 0.9375rem; }
+
+.steps li { min-height: 220px; padding: 6rem 1.5rem 1.5rem; }
+.steps li::before { font-size: 5rem; top: 0.4rem; left: 1.3rem; }
+.steps h3 { font-size: 1.4rem; }
+.steps p { font-size: 1rem; }
+
+.band { margin: 4rem auto 1.5rem; padding: 3.5rem 0; max-width: 1120px; border-radius: 32px; }
+.band .container { padding: 0 2.25rem; }
+.band h2 { font-size: 1.15rem; margin-bottom: 1rem; }
+.band .lead { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.band .rest { font-size: 1.0625rem; }
+
+.page-head { padding: 7rem 0 2rem; }
+.page-head h1 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); }
+.page-head .subline { margin-bottom: 0; }
+.compare-section { padding-top: 1rem; }
+.compare th, .compare td { padding: 0.8rem 1.25rem; font-size: 0.9375rem; }
+.compare thead th { padding: 1rem 1.25rem; font-size: 1.2rem; }
+.compare thead th.col-merkmal { font-size: 1.2rem; }
+.compare .row-preis td { font-size: 1.6rem; padding-top: 0.9rem; padding-bottom: 0.9rem; }
+.ja { width: 1.6rem; height: 1.6rem; }
+.ja svg { width: 0.85rem; height: 0.85rem; }
+
+@media (max-width: 900px) {
+  .hero { padding: 6.5rem 0 3rem; }
+  .problems li { min-height: 0; padding: 3.5rem 1.25rem 1.25rem; }
+  .problems li::before { left: 1.25rem; top: 1.25rem; }
+  .steps li { padding: 5rem 1.25rem 1.25rem; min-height: 0; }
+  .steps li::before { font-size: 4rem; }
+  .band .container { padding: 0 1.25rem; }
+}
+@media (max-width: 480px) {
+  .hero h1 { font-size: 1.7rem; }
+  .page-head h1 { font-size: 1.9rem; }
+  .compare th, .compare td { padding: 0.65rem 0.45rem; font-size: 0.875rem; }
+  .compare thead th, .compare thead th.col-merkmal { padding: 0.85rem 0.45rem; font-size: 0.95rem; }
+  .compare .row-preis td { font-size: 1.3rem; }
+}
+.hero { padding: 8.5rem 0 5rem; }
+.page-head { padding: 8.5rem 0 2.5rem; }
+.page-head .speed { top: 62%; }
+.hero-art::before { box-shadow: 0 20px 50px rgba(106, 75, 69, 0.12); }
+@media (max-width: 900px) { .hero { padding: 7rem 0 3rem; } .page-head { padding: 7rem 0 2rem; } }
+.hero-art { min-height: 240px; }
+.hero-art::before { width: min(300px, 100%); }
+.mark { width: clamp(115px, 12.5vw, 165px); }
+@media (max-width: 900px) { .hero-art { min-height: 220px; } .mark { width: 120px; } }
