@@ -724,7 +724,24 @@ body { font-size: 1rem; line-height: 1.6; }
 
 /* Links zwischen den Seiten (RR-90) */
 a.brand, a.nav-item, a.button { text-decoration: none; color: inherit; cursor: pointer; }
-a.button { color: var(--text); }
-a.nav-item:not(.is-active):hover { background: var(--erde-hell); }
+a.nav-item:visited, a.brand:visited { color: inherit; }
+a.button, a.button:visited { color: var(--text); }
 a.brand:focus-visible, a.nav-item:focus-visible, a.button:focus-visible { outline: 3px solid var(--flieder); outline-offset: 3px; }
 .footer-list .nav-item { cursor: default; }
+
+/* Brauner Balken, der zum Menüpunkt unter der Maus wandert (nav.js) */
+.nav-list { position: relative; }
+.nav-list li { position: relative; z-index: 1; }
+.nav-pill {
+  position: absolute;
+  z-index: 0;
+  top: 0; left: 0;
+  border-radius: 999px;
+  background: var(--text);
+  pointer-events: none;
+  transition: transform 0.3s ease, width 0.3s ease, height 0.3s ease;
+}
+.has-pill .nav-item.is-active { background: transparent; color: var(--text); }
+.has-pill .nav-item { transition: color 0.2s ease; }
+.has-pill .nav-item.on-pill { color: var(--weiss); }
+@media (prefers-reduced-motion: reduce) { .nav-pill, .has-pill .nav-item { transition: none; } }
