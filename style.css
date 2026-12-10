@@ -749,3 +749,8 @@ a.brand:focus-visible, a.nav-item:focus-visible, a.button:focus-visible { outlin
 .has-pill .nav-item { transition: color 0.2s ease; }
 .has-pill .nav-item.on-pill { color: var(--weiss); }
 @media (prefers-reduced-motion: reduce) { .nav-pill, .has-pill .nav-item { transition: none; } }
+
+/* Textlinks im Fließtext (Kundeninformation RR-95) */
+a.text-link { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+a.text-link:hover { text-decoration-thickness: 2px; }
+.band-note { margin-top: 1.5rem; font-size: 1rem; max-width: 36rem; }
