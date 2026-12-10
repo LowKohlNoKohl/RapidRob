@@ -720,3 +720,11 @@ body { font-size: 1rem; line-height: 1.6; }
 .hero-art::before { width: min(300px, 100%); }
 .mark { width: clamp(115px, 12.5vw, 165px); }
 @media (max-width: 900px) { .hero-art { min-height: 220px; } .mark { width: 120px; } }
+
+
+/* Links zwischen den Seiten (RR-90) */
+a.brand, a.nav-item, a.button { text-decoration: none; color: inherit; cursor: pointer; }
+a.button { color: var(--text); }
+a.nav-item:not(.is-active):hover { background: var(--erde-hell); }
+a.brand:focus-visible, a.nav-item:focus-visible, a.button:focus-visible { outline: 3px solid var(--flieder); outline-offset: 3px; }
+.footer-list .nav-item { cursor: default; }
