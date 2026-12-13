@@ -93,6 +93,8 @@
     .questions p { font-size: 1.15rem; }
     @media (max-width: 480px) { .questions { padding-bottom: 3.5rem; } }
     /* Bilder (RR-91) */
+    .preview-img { display: block; width: 100%; max-width: 32rem; height: auto; border-radius: 20px; }
+    .preview-note { margin-top: 0.75rem; font-size: 0.95rem; }
     .head-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.5rem; align-items: center; }
     .head-img { display: block; width: 100%; height: auto; }
     .benefits li { grid-template-columns: 6rem 1fr; align-items: center; gap: 1.25rem; }
@@ -138,7 +140,7 @@
           <p class="subline">Drei Abläufe, ein Gesamtbild: Wir zeigen Ihnen, wo Zeit verloren geht, auch zwischen Ihren Abteilungen.</p>
         </div>
         <!-- Illustration (RR-91, erstellt mit Google Gemini), rein dekorativ -->
-        <img class="head-img" src="bilder/paket-kopf.webp" alt="" width="1200" height="616">
+        <img class="head-img" src="paket-kopf.webp" alt="" width="1200" height="616">
       </div>
     </section>
 
@@ -152,20 +154,18 @@
 
           <h2>Das bekommen Sie</h2>
           <ul class="benefits">
-              <li><span class="benefit-img"><img src="bilder/paket-berichte.webp" alt="" width="160" height="160" loading="lazy"></span><p><strong>3 Berichte:</strong> je Ablauf ein Bericht wie beim Einstiegs-Check, mit „Auf einen Blick“, Ablauf heute, Schwachstellen, Vorschlägen und nächsten Schritten.</p></li>
-              <li><span class="benefit-img"><img src="bilder/paket-gesamtuebersicht.webp" alt="" width="160" height="160" loading="lazy"></span><p><strong>Gesamtübersicht:</strong> eine Seite für alle 3 Abläufe, mit zusammengerechneten Kennzahlen und den 3 wichtigsten Vorschlägen über alle Abläufe.</p></li>
-              <li><span class="benefit-img"><img src="bilder/paket-uebergaben.webp" alt="" width="160" height="160" loading="lazy"></span><p><strong>Übergaben zwischen den Abläufen:</strong> wo es zwischen Ihren Abteilungen hakt, zum Beispiel von Marketing zu Vertrieb.</p></li>
-              <li><span class="benefit-img"><img src="bilder/paket-besprechung.webp" alt="" width="160" height="160" loading="lazy"></span><p><strong>Besprechung der Ergebnisse:</strong> 30 Minuten, in denen wir die Ergebnisse gemeinsam mit Ihnen durchgehen.</p></li>
+              <li><span class="benefit-img"><img src="paket-berichte.webp" alt="" width="160" height="160" loading="lazy"></span><p><strong>3 Berichte:</strong> je Ablauf ein Bericht wie beim Einstiegs-Check, mit „Auf einen Blick“, Ablauf heute, Schwachstellen, Vorschlägen und nächsten Schritten.</p></li>
+              <li><span class="benefit-img"><img src="paket-gesamtuebersicht.webp" alt="" width="160" height="160" loading="lazy"></span><p><strong>Gesamtübersicht:</strong> eine Seite für alle 3 Abläufe, mit zusammengerechneten Kennzahlen und den 3 wichtigsten Vorschlägen über alle Abläufe.</p></li>
+              <li><span class="benefit-img"><img src="paket-uebergaben.webp" alt="" width="160" height="160" loading="lazy"></span><p><strong>Übergaben zwischen den Abläufen:</strong> wo es zwischen Ihren Abteilungen hakt, zum Beispiel von Marketing zu Vertrieb.</p></li>
+              <li><span class="benefit-img"><img src="paket-besprechung.webp" alt="" width="160" height="160" loading="lazy"></span><p><strong>Besprechung der Ergebnisse:</strong> 30 Minuten, in denen wir die Ergebnisse gemeinsam mit Ihnen durchgehen.</p></li>
           </ul>
 
-          <!-- Platzhalter Vorschaubild Beispielbericht: Bild entsteht in RR-91, wird in eigener Story eingesetzt.
-               Später den Text in .preview-box ersetzen durch:
-               <img src="beispielbericht-vorschau.png" alt="Vorschau: erste Seite eines Beispielberichts"> -->
+          <!-- Vorschaubild Beispielbericht (RR-91, erstellt mit Google Gemini, Zahlen aus dem fiktiven Beispielbericht RR-69) -->
           <div class="preview">
             <h2>So sieht ein Bericht aus</h2>
-            <div class="preview-box" id="vorschau-beispielbericht">
-              <p>Hier erscheint bald die Vorschau eines Beispielberichts.</p>
-            </div>
+            <img class="preview-img" src="paket-bericht-vorschau.webp" width="960" height="720" loading="lazy"
+                 alt="Vorschau einer Berichtsseite „Auf einen Blick“ mit drei Kennzahlen: 8–18 Std. Arbeitszeit pro Woche, ca. 1 Woche bis zur Freigabe, 4–7 Std. pro Woche vermeidbar">
+            <p class="preview-note">Beispiel mit einem fiktiven Kunden.</p>
           </div>
         </div>
 
