@@ -8,6 +8,16 @@
 
   <!-- Schriften (Fraunces, Figtree) liegen selbst gehostet im Ordner fonts, siehe style.css -->
   <link rel="stylesheet" href="style.css?v=5">
+  <style>
+    /* Button-Zeile in der Vergleichstabelle (RR-87) */
+    .compare .row-buchen th { padding: 0; border-bottom: 0; }
+    .compare .row-buchen td { padding-top: 1.5rem; padding-bottom: 1.75rem; text-align: center; }
+    .compare .row-buchen .button { justify-content: center; width: 100%; max-width: 15rem; padding: 0 1.25rem; min-height: 52px; font-size: 1.125rem; }
+    @media (max-width: 480px) {
+      .compare .row-buchen td { padding-left: 0.4rem; padding-right: 0.4rem; }
+      .compare .row-buchen .button { min-height: 48px; font-size: 0.875rem; padding: 0 0.25rem; white-space: nowrap; }
+    }
+  </style>
 </head>
 <body>
 
@@ -63,6 +73,8 @@
             <tr><th scope="row">Besprechung der Ergebnisse (30 Min.)</th><td class="c-einstieg"><span class="nein" aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="c-paket"><span class="ja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#6A4B45" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sr-only">ja</span></td></tr>
             <tr><th scope="row">Lieferzeit</th><td class="c-einstieg">2 Werktage</td><td class="c-paket">2 Werktage je Bericht</td></tr>
             <tr><th scope="row">Abo</th><td class="c-einstieg">nein</td><td class="c-paket">nein</td></tr>
+            <!-- Verkaufstest (RR-67/RR-87): je Angebot ein Button, Herkunft "vergleich" steht in der Adresse -->
+            <tr class="row-buchen"><th scope="row"><span class="sr-only">Buchen</span></th><td class="c-einstieg"><a class="button" href="hinweis.html?angebot=einstiegs-check&amp;von=vergleich">Jetzt buchen</a></td><td class="c-paket"><a class="button" href="hinweis.html?angebot=paket&amp;von=vergleich">Jetzt buchen</a></td></tr>
           </tbody>
         </table>
         </div>
