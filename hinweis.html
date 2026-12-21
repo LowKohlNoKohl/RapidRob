@@ -40,6 +40,8 @@
     }
     #anmeldung-platz { margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--linie); }
     #anmeldung-platz[hidden] { display: none; }
+    .vormerken-button { margin-top: 1.25rem; }
+    @media (max-width: 480px) { .vormerken-button { width: 100%; justify-content: center; } }
     .hinweis-links { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
     @media (max-width: 480px) { .hinweis-card { padding: 1.5rem; border-radius: 20px; } }
   </style>
@@ -81,12 +83,12 @@
         <div class="hinweis-card">
           <p class="hinweis-wichtig"><strong>Bitte beachten Sie: Sie haben nichts gebucht und nichts bezahlt.</strong> Es ist kein Vertrag entstanden, und es entstehen Ihnen keine Kosten.</p>
           <p class="hinweis-angebot">Sie haben sich angesehen: <strong id="angebot-preis">RapidRob Einstiegs-Check, 390 € netto, oder RapidRob Paket, 990 € netto</strong>.</p>
-          <p>RapidRob ist noch im Aufbau. Mit diesem Test finden wir heraus, ob unser Prozess-Check für Unternehmen wie Ihres interessant ist. Ihr Klick hilft uns dabei. Wir zählen ihn anonym, ohne Cookies und ohne Ihren Namen.</p>
+          <p>RapidRob ist noch im Aufbau. Mit diesem Test finden wir heraus, ob unser Prozess-Check für Unternehmen wie Ihres interessant ist. Ihr Klick hilft uns dabei.</p>
 
-          <!-- Platz für das Anmeldeformular (RR-89): Formular hier einbauen und hidden entfernen.
-               Der Satz davor ist Teil des Textes aus RR-67 und erscheint erst mit dem Formular. -->
-          <div id="anmeldung-platz" hidden>
-            <p>Möchten Sie erfahren, sobald der Prozess-Check buchbar ist? Dann tragen Sie sich unten ein. Das ist freiwillig, und Sie gehen damit keine Verpflichtung ein.</p>
+          <!-- Weg zum Anmeldeformular (RR-100): Satz aus RR-67, Button öffnet anmeldung.html mit dem gewählten Angebot -->
+          <div id="anmeldung-platz">
+            <p>Möchten Sie erfahren, sobald der Prozess-Check buchbar ist? Dann lassen Sie sich vormerken. Das ist freiwillig, und Sie gehen damit keine Verpflichtung ein.</p>
+            <a class="button vormerken-button" id="vormerken-link" href="anmeldung.html">Vormerken lassen</a>
           </div>
 
           <!-- Zurück-Links (RR-87): erster Link führt zur Seite, auf der "Jetzt buchen" geklickt wurde (per Adresse, siehe Skript unten) -->
@@ -143,6 +145,8 @@
       }
 
       if (!a) return;
+      // Gewähltes Angebot an das Formular weitergeben (RR-100)
+      document.getElementById('vormerken-link').setAttribute('href', 'anmeldung.html?angebot=' + q.get('angebot'));
       document.getElementById('angebot-name').textContent = a.name;
       document.getElementById('angebot-preis').textContent = a.name + ', ' + a.preis;
       document.title = 'Danke für Ihr Interesse am ' + a.name + ' – RapidRob';
