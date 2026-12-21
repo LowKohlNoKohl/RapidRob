@@ -73,6 +73,7 @@
     .preview h2 { margin-bottom: 1rem; }
     .preview-img { display: block; width: 100%; max-width: 32rem; height: auto; border-radius: 20px; }
     .preview-note { margin-top: 0.75rem; font-size: 0.95rem; }
+    .preview-link { display: block; max-width: 32rem; border-radius: 20px; }
     .questions { padding: 0 0 5rem; }
     .questions p { font-size: 1.15rem; }
     @media (max-width: 480px) { .questions { padding-bottom: 3.5rem; } }
@@ -139,9 +140,12 @@
           <!-- Vorschaubild Beispielbericht (RR-91), wie auf der Paket-Seite (RR-99) -->
           <div class="preview">
             <h2>So sieht ein Bericht aus</h2>
-            <img class="preview-img" src="paket-bericht-vorschau.webp" width="960" height="720" loading="lazy"
-                 alt="Vorschau einer Berichtsseite „Auf einen Blick“ mit drei Kennzahlen: 8–18 Std. Arbeitszeit pro Woche, ca. 1 Woche bis zur Freigabe, 4–7 Std. pro Woche vermeidbar">
-            <p class="preview-note">Beispiel mit einem fiktiven Kunden.</p>
+            <!-- Bild und Link führen zum Beispielbericht (RR-101) -->
+            <a href="beispielbericht.html" class="preview-link">
+              <img class="preview-img" src="paket-bericht-vorschau.webp" width="960" height="720" loading="lazy"
+                   alt="Vorschau einer Berichtsseite „Auf einen Blick“ mit drei Kennzahlen: 8–18 Std. Arbeitszeit pro Woche, ca. 1 Woche bis zur Freigabe, 4–7 Std. pro Woche vermeidbar">
+            </a>
+            <p class="preview-note">Beispiel mit einem fiktiven Kunden. <a class="text-link" href="beispielbericht.html">Beispielbericht ansehen</a></p>
           </div>
         </div>
 
