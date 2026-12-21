@@ -754,3 +754,42 @@ a.brand:focus-visible, a.nav-item:focus-visible, a.button:focus-visible { outlin
 a.text-link { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 a.text-link:hover { text-decoration-thickness: 2px; }
 .band-note { margin-top: 1.5rem; font-size: 1rem; max-width: 36rem; }
+
+/* Menü für Smartphone und Tablet (RR-102): Button wird von nav.js erzeugt */
+.menu-toggle { display: none; }
+@media (max-width: 900px) {
+  .site-header .header-inner { flex-wrap: wrap; border-radius: 26px; }
+  .menu-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; padding: 0; margin-left: auto;
+    border: 0; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer;
+  }
+  .menu-toggle:focus-visible { outline: 3px solid var(--flieder); outline-offset: 2px; }
+  /* Drei Linien wie im Logo, werden beim Öffnen zum Kreuz */
+  .menu-icon { position: relative; display: block; width: 22px; height: 16px; }
+  .menu-icon span {
+    position: absolute; left: 0; height: 3px; border-radius: 3px; background: var(--text);
+    transition: transform 0.25s ease, opacity 0.2s ease, width 0.25s ease;
+  }
+  .menu-icon span:nth-child(1) { top: 0; width: 100%; }
+  .menu-icon span:nth-child(2) { top: 6.5px; width: 70%; }
+  .menu-icon span:nth-child(3) { top: 13px; width: 85%; }
+  .menu-open .menu-icon span:nth-child(1) { width: 100%; transform: translateY(6.5px) rotate(45deg); }
+  .menu-open .menu-icon span:nth-child(2) { opacity: 0; }
+  .menu-open .menu-icon span:nth-child(3) { width: 100%; transform: translateY(-6.5px) rotate(-45deg); }
+
+  .site-header nav { display: none; flex-basis: 100%; }
+  .site-header.menu-open nav { display: block; }
+  .site-header .nav-list {
+    flex-direction: column; flex-wrap: nowrap; gap: 0.15rem;
+    padding: 0.4rem 0 0.5rem; border-top: 1px solid var(--linie); margin-top: 0.3rem;
+  }
+  .site-header .nav-item { display: flex; width: 100%; min-height: 46px; padding: 0 1rem; font-size: 1rem; }
+  /* Aktuelle Seite markiert, ohne den wandernden Balken */
+  .site-header .nav-pill { display: none; }
+  .site-header .has-pill .nav-item.on-pill { color: var(--text); }
+  .site-header .nav-item.is-active,
+  .site-header .has-pill .nav-item.is-active { background: var(--text); color: var(--weiss); font-weight: 700; }
+}
+@media (max-width: 900px) and (hover: hover) { .menu-toggle:hover { background: var(--flieder-hell); } }
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) { .menu-icon span { transition: none; } }
