@@ -11,8 +11,22 @@
   <style>
     .faq-section { padding: 3rem 0 5rem; }
     .faq { max-width: 42rem; }
-    .faq h2 { font-size: 1.4rem; margin: 2.25rem 0 0.6rem; }
-    .faq h2:first-child { margin-top: 0; }
+    /* RR-105: Fragen zum Aufklappen */
+    .faq-item { border-bottom: 1px solid var(--linie); }
+    .faq-item:first-child { border-top: 1px solid var(--linie); }
+    .faq-item summary {
+      list-style: none; cursor: pointer; position: relative;
+      padding: 1.1rem 2.5rem 1.1rem 0;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+"; position: absolute; right: 0.25rem; top: 50%;
+      transform: translateY(-50%); font-size: 1.6rem; line-height: 1; color: var(--erde);
+    }
+    .faq-item[open] summary::after { content: "\2212"; }
+    .faq-item summary:focus-visible { outline: 2px solid var(--flieder); outline-offset: 4px; }
+    .faq-item h2 { font-size: 1.25rem; margin: 0; }
+    .faq-item p { margin: 0 0 1.25rem; }
     .faq-contact { margin-top: 3rem; }
     @media (max-width: 480px) { .faq-section { padding: 2rem 0 3.5rem; } }
   </style>
@@ -52,29 +66,50 @@
     <section class="faq-section">
       <div class="container">
         <div class="faq">
-          <h2>Wie läuft der Prozess-Check ab?</h2>
-          <p>Sie wählen einen Ablauf und beschreiben ihn uns in einem Gespräch. Wir analysieren ihn mit KI-Unterstützung, und unser Team prüft jedes Ergebnis. Danach erhalten Sie Ihren Bericht als PDF.</p>
+          <details class="faq-item">
+            <summary><h2>Wie läuft der Prozess-Check ab?</h2></summary>
+            <p>Sie wählen einen Ablauf und beschreiben ihn uns in einem Gespräch. Wir analysieren ihn mit KI-Unterstützung, und unser Team prüft jedes Ergebnis. Danach erhalten Sie Ihren Bericht als PDF.</p>
+          </details>
 
-          <h2>Muss mein Ablauf schon dokumentiert sein?</h2>
-          <p>Nein. Eine fertige Ablaufbeschreibung brauchen Sie nicht, Schätzungen reichen. Erzählen Sie uns einfach, wie der Ablauf heute läuft.</p>
+          <details class="faq-item">
+            <summary><h2>Muss mein Ablauf schon dokumentiert sein?</h2></summary>
+            <p>Nein. Eine fertige Ablaufbeschreibung brauchen Sie nicht, Schätzungen reichen. Erzählen Sie uns einfach, wie der Ablauf heute läuft.</p>
+          </details>
 
-          <h2>Wie viel Zeit muss ich investieren?</h2>
-          <p>Pro Ablauf planen Sie ein Gespräch von 20 bis 30 Minuten ein. Ein Formular müssen Sie nicht ausfüllen, und IT-Aufwand entsteht nicht. Beim RapidRob Paket können die drei Gespräche an verschiedenen Tagen und mit verschiedenen Ansprechpersonen stattfinden.</p>
+          <details class="faq-item">
+            <summary><h2>Wie viel Zeit muss ich investieren?</h2></summary>
+            <p>Pro Ablauf planen Sie ein Gespräch von 20 bis 30 Minuten ein. Ein Formular müssen Sie nicht ausfüllen, und IT-Aufwand entsteht nicht. Beim RapidRob Paket können die drei Gespräche an verschiedenen Tagen und mit verschiedenen Ansprechpersonen stattfinden.</p>
+          </details>
 
-          <h2>Wann erhalte ich das Ergebnis?</h2>
-          <p>Sie erhalten Ihren Bericht innerhalb von 2 Werktagen nach dem Gespräch. Beim RapidRob Paket gilt das für jeden Bericht. Die Gesamtübersicht folgt innerhalb von 2 Werktagen nach dem letzten Gespräch.</p>
+          <details class="faq-item">
+            <summary><h2>Wann erhalte ich das Ergebnis?</h2></summary>
+            <p>Sie erhalten Ihren Bericht innerhalb von 2 Werktagen nach dem Gespräch. Beim RapidRob Paket gilt das für jeden Bericht. Die Gesamtübersicht folgt innerhalb von 2 Werktagen nach dem letzten Gespräch.</p>
+          </details>
 
-          <h2>Was kostet der Prozess-Check?</h2>
-          <p>Der Einstiegs-Check für einen Ablauf kostet 390 € netto zzgl. USt. Das RapidRob Paket für drei Abläufe kostet 990 € netto zzgl. USt. Beides zahlen Sie einmalig, es gibt kein Abo.</p>
+          <details class="faq-item">
+            <summary><h2>Was kostet der Prozess-Check?</h2></summary>
+            <p>Der Einstiegs-Check für einen Ablauf kostet 390 € netto zzgl. USt. Das RapidRob Paket für drei Abläufe kostet 990 € netto zzgl. USt. Beides zahlen Sie einmalig, es gibt kein Abo.</p>
+          </details>
 
-          <h2>Was steht in meinem Bericht?</h2>
-          <p>Ihr Bericht zeigt drei Kennzahlen auf einen Blick, Ihren heutigen Ablauf mit Wartezeiten, die Schwachstellen, Vorschläge nach Priorität und die nächsten Schritte. Die Umsetzung der Vorschläge liegt bei Ihnen.</p>
+          <details class="faq-item">
+            <summary><h2>Was steht in meinem Bericht?</h2></summary>
+            <p>Ihr Bericht zeigt drei Kennzahlen auf einen Blick, Ihren heutigen Ablauf mit Wartezeiten, die Schwachstellen, Vorschläge nach Priorität und die nächsten Schritte. Die Umsetzung der Vorschläge liegt bei Ihnen.</p>
+          </details>
 
-          <h2>Kann ich die Vorschläge nachvollziehen?</h2>
-          <p>Ja. Jeder Vorschlag wird begründet: was sich ändert, warum und wie Sie die Wirkung selbst prüfen können. Unser Team prüft jedes Ergebnis, bevor Sie es erhalten.</p>
+          <details class="faq-item">
+            <summary><h2>Kann ich die Vorschläge nachvollziehen?</h2></summary>
+            <p>Ja. Jeder Vorschlag wird begründet: was sich ändert, warum und wie Sie die Wirkung selbst prüfen können. Unser Team prüft jedes Ergebnis, bevor Sie es erhalten.</p>
+          </details>
 
-          <h2>Worin unterscheiden sich Einstiegs-Check und RapidRob Paket?</h2>
-          <p>Der Einstiegs-Check betrachtet einen Ablauf. Das Paket umfasst drei Abläufe und die Übergaben zwischen ihnen. Außerdem erhalten Sie eine Gesamtübersicht auf einer Seite und eine 30-minütige Besprechung der Ergebnisse.</p>
+          <details class="faq-item">
+            <summary><h2>Worin unterscheiden sich Einstiegs-Check und RapidRob Paket?</h2></summary>
+            <p>Der Einstiegs-Check betrachtet einen Ablauf. Das Paket umfasst drei Abläufe und die Übergaben zwischen ihnen. Außerdem erhalten Sie eine Gesamtübersicht auf einer Seite und eine 30-minütige Besprechung der Ergebnisse.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary><h2>Was passiert mit meinen Unternehmensdaten?</h2></summary>
+            <p>Wir fragen nur nach dem, was wir für die Analyse brauchen. Bevor eine KI Ihre Angaben ordnet, entfernen wir Firmen- und Personennamen, und unser Team prüft jedes Ergebnis. Unsere Notizen löschen wir 30 Tage nach Übergabe des Berichts. Alles Weitere lesen Sie in unserer <a class="text-link" href="kundeninformation.html">Kundeninformation</a>.</p>
+          </details>
 
           <p class="faq-contact"><strong>Noch Fragen?</strong> Schreiben Sie uns an <a class="text-link" href="mailto:rapidrob@bossmail.de">rapidrob@bossmail.de</a>.</p>
         </div>
