@@ -96,6 +96,7 @@
     /* Bilder (RR-91) */
     .preview-img { display: block; width: 100%; max-width: 32rem; height: auto; border-radius: 20px; }
     .preview-note { margin-top: 0.75rem; font-size: 0.95rem; }
+    .preview-link { display: block; max-width: 32rem; border-radius: 20px; }
     .head-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2.5rem; align-items: center; }
     .head-img { display: block; width: 100%; height: auto; }
     .benefits li { grid-template-columns: 6rem 1fr; align-items: center; gap: 1.25rem; }
@@ -166,9 +167,12 @@
           <!-- Vorschaubild Beispielbericht (RR-91, erstellt mit Google Gemini, Zahlen aus dem fiktiven Beispielbericht RR-69) -->
           <div class="preview">
             <h2>So sieht ein Bericht aus</h2>
-            <img class="preview-img" src="paket-bericht-vorschau.webp" width="960" height="720" loading="lazy"
-                 alt="Vorschau einer Berichtsseite „Auf einen Blick“ mit drei Kennzahlen: 8–18 Std. Arbeitszeit pro Woche, ca. 1 Woche bis zur Freigabe, 4–7 Std. pro Woche vermeidbar">
-            <p class="preview-note">Beispiel mit einem fiktiven Kunden.</p>
+            <!-- Bild und Link führen zum Beispielbericht (RR-101) -->
+            <a href="beispielbericht.html" class="preview-link">
+              <img class="preview-img" src="paket-bericht-vorschau.webp" width="960" height="720" loading="lazy"
+                   alt="Vorschau einer Berichtsseite „Auf einen Blick“ mit drei Kennzahlen: 8–18 Std. Arbeitszeit pro Woche, ca. 1 Woche bis zur Freigabe, 4–7 Std. pro Woche vermeidbar">
+            </a>
+            <p class="preview-note">Beispiel mit einem fiktiven Kunden. <a class="text-link" href="beispielbericht.html">Beispielbericht ansehen</a></p>
           </div>
         </div>
 
