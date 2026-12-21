@@ -68,6 +68,14 @@
     .price-action { padding: 0.5rem 1.75rem 1.75rem; }
     .price-action .button { width: 100%; justify-content: center; }
 
+    /* Vorschau und Kontakt wie auf der Paket-Seite (RR-99) */
+    .preview { margin-top: 3rem; }
+    .preview h2 { margin-bottom: 1rem; }
+    .preview-img { display: block; width: 100%; max-width: 32rem; height: auto; border-radius: 20px; }
+    .preview-note { margin-top: 0.75rem; font-size: 0.95rem; }
+    .questions { padding: 0 0 5rem; }
+    .questions p { font-size: 1.15rem; }
+    @media (max-width: 480px) { .questions { padding-bottom: 3.5rem; } }
     @media (max-width: 900px) {
       .product-grid { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
       .price-card { position: static; order: -1; }
@@ -128,6 +136,13 @@
               <li><span class="ja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#6A4B45" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Vorschläge nach Priorität:</strong> was sich ändert, warum, was es bringt, wie aufwendig es ist und wie Sie die Wirkung selbst prüfen – auch, was sich mit KI automatisieren lässt.</p></li>
               <li><span class="ja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#6A4B45" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Nächste Schritte</strong> für die kommenden 2–4 Wochen.</p></li>
           </ul>
+          <!-- Vorschaubild Beispielbericht (RR-91), wie auf der Paket-Seite (RR-99) -->
+          <div class="preview">
+            <h2>So sieht ein Bericht aus</h2>
+            <img class="preview-img" src="paket-bericht-vorschau.webp" width="960" height="720" loading="lazy"
+                 alt="Vorschau einer Berichtsseite „Auf einen Blick“ mit drei Kennzahlen: 8–18 Std. Arbeitszeit pro Woche, ca. 1 Woche bis zur Freigabe, 4–7 Std. pro Woche vermeidbar">
+            <p class="preview-note">Beispiel mit einem fiktiven Kunden.</p>
+          </div>
         </div>
 
         <!-- Preis, Aufwand, Lieferzeit, Gut zu wissen (RR-65) -->
@@ -149,6 +164,13 @@
           </div>
         </aside>
 
+      </div>
+    </section>
+
+    <!-- Kontakt am Ende des Seiteninhalts (RR-99) -->
+    <section class="questions">
+      <div class="container">
+        <p><strong>Noch Fragen?</strong> Schreiben Sie uns an <a class="text-link" href="mailto:rapidrob@bossmail.de">rapidrob@bossmail.de</a>.</p>
       </div>
     </section>
   </main>
