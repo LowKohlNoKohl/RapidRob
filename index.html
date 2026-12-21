@@ -9,6 +9,32 @@
 
   <!-- Schriften (Fraunces, Figtree) liegen selbst gehostet im Ordner fonts, siehe style.css -->
   <link rel="stylesheet" href="style.css?v=5">
+  <!-- Startseite ausbauen (RR-94): Bilder zu den Schritten und Angebotskarten, Farben aus dem Brand Guide (RR-64) -->
+  <style>
+    .step-img { display: block; width: 100%; max-width: 15rem; height: auto; margin-bottom: 1.25rem; }
+    .offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
+    .offer {
+      display: flex; flex-direction: column; align-items: flex-start;
+      padding: 2rem; border-radius: 28px; background: var(--erde-hell);
+    }
+    .offer:nth-child(2) { background: var(--flieder-hell); }
+    .offer h3 { font-size: 1.6rem; }
+    .offer-scope { font-weight: 700; margin-top: 0.25rem; }
+    .offer-price {
+      display: block; font-family: "Fraunces", Georgia, serif; font-weight: 700;
+      font-size: 2.6rem; line-height: 1.1; letter-spacing: -0.03em; margin: 1rem 0 0;
+    }
+    .offer-note { font-size: 0.95rem; margin-bottom: 1rem; }
+    .offer-text { font-size: 1.125rem; margin-bottom: 1.75rem; flex-grow: 1; }
+    @media (max-width: 900px) {
+      .step-img { max-width: 10rem; margin-bottom: 1rem; }
+      .offers { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    }
+    @media (max-width: 480px) {
+      .offer { padding: 1.5rem 1.25rem; }
+      .offer .button { width: 100%; justify-content: center; }
+    }
+  </style>
 </head>
 <body>
 
@@ -73,24 +99,52 @@
       </div>
     </section>
 
-    <!-- Ablauf in 3 Schritten -->
+    <!-- Ablauf in 3 Schritten, Bilder aus RR-91 (RR-94) -->
     <section class="section">
       <div class="container">
         <h2>So läuft der Prozess-Check</h2>
         <ol class="steps">
           <li>
+            <img class="step-img" src="Illustrationen%20(RR-91)/start-schritt1-erzaehlen.webp" width="640" height="640" loading="lazy" alt="Zwei Personen im Gespräch am Tisch">
             <h3>Sie erzählen:</h3>
             <p>20–30 Minuten reichen.</p>
           </li>
           <li>
+            <img class="step-img" src="Illustrationen%20(RR-91)/start-schritt2-analysieren.webp" width="640" height="640" loading="lazy" alt="Lupe über einem Ablaufplan">
             <h3>Wir analysieren:</h3>
             <p>mit KI-Unterstützung und von uns geprüft.</p>
           </li>
           <li>
+            <img class="step-img" src="Illustrationen%20(RR-91)/start-schritt3-entscheiden.webp" width="640" height="640" loading="lazy" alt="Person zeigt auf eine Liste mit abgehakten Punkten">
             <h3>Sie entscheiden:</h3>
             <p>mit dem Bericht nach 2 Werktagen.</p>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- Angebote (RR-94), Preise und Inhalte aus RR-80 -->
+    <section class="section">
+      <div class="container">
+        <h2>Unsere Angebote</h2>
+        <div class="offers">
+          <article class="offer">
+            <h3>Einstiegs-Check</h3>
+            <p class="offer-scope">1 Ablauf</p>
+            <span class="offer-price">390 €</span>
+            <p class="offer-note">netto zzgl. USt., einmalig</p>
+            <p class="offer-text">Ein Gespräch zu Ihrem wichtigsten Ablauf, der Bericht mit Zahlen und Vorschlägen kommt nach 2 Werktagen.</p>
+            <a class="button" href="einstiegs-check.html">Zum Einstiegs-Check</a>
+          </article>
+          <article class="offer">
+            <h3>Paket</h3>
+            <p class="offer-scope">3 Abläufe</p>
+            <span class="offer-price">990 €</span>
+            <p class="offer-note">netto zzgl. USt., einmalig</p>
+            <p class="offer-text">Drei Berichte, eine Gesamtübersicht und eine Besprechung, in der wir die Ergebnisse gemeinsam durchgehen.</p>
+            <a class="button" href="paket.html">Zum Paket</a>
+          </article>
+        </div>
       </div>
     </section>
 
